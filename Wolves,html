@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f12">
+  <meta name="description" content="Quantum Green Wolves — a calm green-and-gold interactive page.">
+  <title>Quantum Green Wolves - King Leo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --apple: #8DB600;
+      --bright: #00E676;
+      --lime: #D2FF55;
+      --gold: #FFD700;
+      --dark: #071f12;
+      --surface: #123d26;
+      --text: #eaffea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--dark);
+      color: var(--text);
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: var(--gold);
+      text-shadow: 0 0 15px rgba(255, 215, 0, .65);
+      animation: crown-glow 4s ease-in-out infinite;
+    }
+
+    .wolves {
+      margin: 18px 0 10px;
+      font-size: clamp(42px, 12vw, 60px);
+      animation: wolf-glow 3s ease-in-out infinite;
+    }
+
+    .apples {
+      margin: 12px 0 22px;
+      font-size: clamp(26px, 8vw, 40px);
+      line-height: 1.7;
+      animation: apple-pulse 2.5s ease-in-out infinite;
+    }
+
+    .card {
+      margin: 18px auto;
+      padding: 18px;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 0 18px rgba(0, 230, 118, .2);
+      animation: card-glow 5s ease-in-out infinite;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 215, 0, .45);
+    }
+
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: scale(.97); }
+
+    button:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 4px;
+    }
+
+    #result {
+      min-height: 2em;
+      margin-top: 16px;
+      color: #aaffaa;
+      font-size: 20px;
+    }
+
+    .lamp {
+      display: inline-block;
+      animation: lamp-glow 3s ease-in-out infinite;
+    }
+
+    .gate {
+      color: var(--lime);
+      animation: gate-glow 4s ease-in-out infinite;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    @keyframes wolf-glow {
+      0%, 100% { text-shadow: 0 0 8px var(--bright); }
+      50% { text-shadow: 0 0 22px var(--bright), 0 0 38px var(--apple); }
+    }
+
+    @keyframes apple-pulse {
+      0%, 100% { opacity: .82; }
+      50% { opacity: 1; text-shadow: 0 0 22px var(--bright); }
+    }
+
+    @keyframes crown-glow {
+      0%, 100% { text-shadow: 0 0 8px rgba(255, 215, 0, .55); }
+      50% { text-shadow: 0 0 25px rgba(255, 215, 0, .9); }
+    }
+
+    @keyframes lamp-glow {
+      0%, 100% { filter: brightness(.85); }
+      50% { filter: brightness(1.35); }
+    }
+
+    @keyframes gate-glow {
+      0%, 100% { text-shadow: 0 0 5px var(--apple); }
+      50% { text-shadow: 0 0 20px var(--bright); }
+    }
+
+    @keyframes card-glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 230, 118, .15); }
+      50% { box-shadow: 0 0 24px rgba(0, 230, 118, .35); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>💚 Quantum Green Wolves 💚</h1>
+    <p>Green only. Gold crown. Gate closed.</p>
+
+    <div class="wolves" aria-label="Three green guardian wolves">🐺 💚 🐺 💚 🐺</div>
+    <div class="apples" aria-label="Eight green apples">🍏 🍏 🍏 🍏 🍏 🍏 🍏 🍏</div>
+
+    <section class="card" aria-labelledby="coin-heading">
+      <h2 id="coin-heading">👑 Royal Crown</h2>
+      <p>Tap the button for a calm random result.</p>
+      <p>This is a playful random simulation, not a quantum computer.</p>
+      <button id="flip-button" type="button">🍏 Flip Quantum Coin</button>
+      <p id="result" aria-live="polite">Ready...</p>
+    </section>
+
+    <section class="card" aria-labelledby="guardian-heading">
+      <h2 id="guardian-heading">🐺 Royal Guardian Status</h2>
+      <p>🐺 Wolves: resting</p>
+      <p>🍏 Apples: glowing green</p>
+      <p><span class="lamp">🪔</span> Lamp: gently glowing</p>
+      <p class="gate">🚪 Gate: CLOSED</p>
+      <p>👑 Crown: illuminated</p>
+    </section>
+
+    <section class="card" aria-labelledby="identity-heading">
+      <h2 id="identity-heading">0x86C1 / 0x777</h2>
+      <p>ECHO-AMEN-7777</p>
+      <p>LH-HYDRO</p>
+      <p>LH-1977-IN-THE-868logic</p>
+      <p>GREEN GABLES — ALL GREEN.</p>
+    </section>
+
+    <p class="footer">Green and gold only. No red. 💚<br>Royal Guardian · Grace · Peace · Integrity</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const picks = [
+      "🍏 GREEN APPLE - Rest",
+      "🐺 GREEN WOLF - Sleep",
+      "👑 GOLD CROWN - Calm",
+      "🌙 GOLD MOON - Quiet Night"
+    ];
+
+    const flipButton = document.getElementById("flip-button");
+    const result = document.getElementById("result");
+
+    flipButton.addEventListener("click", function () {
+      const index = Math.floor(Math.random() * picks.length);
+      result.textContent = "Result: " + picks[index];
+    });
+  </script>
+</body>
+</html>
+l
